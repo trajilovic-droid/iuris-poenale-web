@@ -1,0 +1,51 @@
+# Iusprudentia Poenalis — Interface Web
+
+Interface de recherche accessible depuis n'importe quel navigateur, sans Claude Pro.
+Chargement automatique des données depuis Google Drive.
+
+---
+
+## Fonctionnalités
+
+- Recherche plein texte dans tous les arrêts
+- Filtres par infraction, article de loi, année, arrêts d'intérêt
+- Consultation du texte intégral depuis bger.ch
+- Extraction automatique des références (ATF, arrêts TF)
+- Navigation entre arrêts liés
+- Mise à jour quotidienne depuis Google Drive
+
+---
+
+## Déploiement sur Render.com
+
+1. Créez un dépôt GitHub **privé** (ex: `iuris-poenale-web`)
+2. Uploadez les 5 fichiers : `app.py`, `templates/index.html`, `requirements.txt`, `Procfile`, `README.md`
+3. Sur Render → **New → Web Service** → connectez le dépôt
+4. Configurez :
+
+| Champ | Valeur |
+|---|---|
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `gunicorn app:app --workers 2 --timeout 120 --bind 0.0.0.0:$PORT` |
+| Instance Type | `Starter` ($7/mois) |
+
+5. Ajoutez les variables d'environnement :
+
+| Key | Value |
+|---|---|
+| `GDRIVE_FILE_ID` | `18ylKTce78zSdEpeJ8tBbPchPIGs-kG4w` |
+| `RELOAD_KEY` | `iuris2026!` |
+
+6. Cliquez **Create Web Service**
+
+---
+
+## Mise à jour quotidienne
+
+Après avoir mis à jour votre Excel sur Google Drive, appelez :
+
+```
+https://VOTRE-SERVICE.onrender.com/reload?key=iuris2026!
+```
+
+La réponse `{"status":"ok","arrets":XXXX}` confirme le rechargement.
